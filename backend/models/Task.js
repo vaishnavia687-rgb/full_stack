@@ -18,6 +18,11 @@ const TaskSchema=mongoose.Schema({
         type:String,
         enum:["low","medium","high"],
         default:"medium"
+    },
+    user:{
+        type:mongoose.Schema.Types.ObjectId,
+        ref:"User",
+        reqired:true
     }
 },
 {

@@ -9,7 +9,8 @@ const createTask = async (req, res, next) => {
             title,
             description,
             status,
-            priority
+            priority,
+             user:req.user,id
         });
 
         res.status(201).json({
@@ -39,7 +40,7 @@ const getTasks = async (req, res,next) => {
 // 3. GET TASK BY ID (GET)
 const getTaskById = async (req, res,next) => {
     try {
-        const task = await Task.findById(req.params.id);
+        const task = await Task.findById(req.params.id,{user:req.user.id});
 
         if (!task) {
             return res.status(404).json({

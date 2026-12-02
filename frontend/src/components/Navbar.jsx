@@ -7,10 +7,10 @@ const Navbar = () => {
     <nav className="bg-blue-700 text-white p-4 flex justify-center gap-10">
       <Link to="/">Home</Link>
       <Link to="/about">About</Link>
-      <Link to="/task">Task</Link>  
+      <Link to="/task">Task</Link>
       <Link to="/contact">Contact</Link>
       <Link to="/service">Service</Link>
-     
+      <Link to="/login">Login</Link>
     </nav>
   )
 }

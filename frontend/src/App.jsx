@@ -1,36 +1,37 @@
 
-import React from 'react'
-import { Routes, Route } from 'react-router-dom'
+import React from 'react';
+import { Routes, Route } from 'react-router-dom';
+import Register from './components/Register';
+import Home from './pages/Home';
+import About from './pages/About';
+import Contact from './pages/Contact';
+import Service from './pages/Service';
+import ProductDetails from './pages/ProductDetails';
+import Task from './pages/Task';
 
-import Home from './pages/Home'
-import About from './pages/About'
-import Contact from './pages/Contact'
-import Service from './pages/Service'
-import ProductDetails from './pages/ProductDetails'
-import Task from "./pages/Task";
+import Login from './components/Login';
+import Navbar from './components/Navbar';
 
+function App() {
+    return (
+        <>
+            <Navbar />
 
-import Navbar from './components/Navbar'
-
-const App = () => {
-  return (
-    <>
-      <Navbar />
-
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/task" element={<Task />} />
-        <Route path="/service" element={<Service />} />
-        <Route
-          path="/productDetails/:id"
-          element={<ProductDetails />}
-        />
-      </Routes>
-    </>
-  )
+            <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/login" element={<Login />} />
+                <Route path="/about" element={<About />} />
+                <Route path="/contact" element={<Contact />} />
+                <Route path="/task" element={<Task />} />
+                <Route path="/register" element={<Register />} />
+                <Route path="/service" element={<Service />} />
+                <Route
+                    path="/productDetails/:id"
+                    element={<ProductDetails />}
+                />
+            </Routes>
+        </>
+    );
 }
 
-export default App
+export default App;
