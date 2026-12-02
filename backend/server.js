@@ -1,15 +1,20 @@
 const express = require('express')
 const app=express()
-require('dotenv').config()
+
 const helmet=require('helmet')
-const mongoose=require('mongoose') 
+
+const cors=require('cors')
 const connectDB=require('./config/db')
 const errorHandler=require('./middleware/errorMiddleware')
 require('dotenv').config()
 connectDB()
+    .then(() => console.log("Database connected"))
+    .catch((err) => console.log(err));
+app.use(cors())
 app.use(helmet())
 app.use(express.json()) //access data from req it will convert raw data into json format
 app.use('/tasks',require('./routes/taskRoutes'))
+app.use('/api',require('./routes/uploadRoutes'))
 
 app.get('/api', (req,res)=>{
     console.log(res.getHeaders());

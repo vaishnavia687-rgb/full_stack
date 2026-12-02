@@ -6,8 +6,8 @@ const connectDB=async()=>{
         console.log("DB connected");
         
     } catch (error) {
-        console.log(error.message);
-        
-    }
+    console.log(error.message);
+    throw error;
+}
 }
 module.exports=connectDB
