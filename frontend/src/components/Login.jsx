@@ -37,12 +37,22 @@ function Login() {
             setLoading(true);
             setMessage('');
 
-            const response = await api.post('/auth/login', formData);
+            // Send login request with cookie credentials
+            const response = await api.post(
+                '/auth/login',
+                formData,
+                {
+                    withCredentials: true
+                }
+            );
 
             const data = response.data;
 
-            localStorage.setItem('token', data.jwtToken);
-            localStorage.setItem('user', JSON.stringify(data.user));
+            // Store user details only
+            localStorage.setItem(
+                'user',
+                JSON.stringify(data.user)
+            );
 
             setMessage(data.msg || 'Login successful');
 
@@ -51,9 +61,12 @@ function Login() {
             navigate('/task');
 
         } catch (error) {
+            console.error('Login error:', error);
+
             setMessage(
                 error.response?.data?.msg || 'Login failed'
             );
+
         } finally {
             setLoading(false);
         }
