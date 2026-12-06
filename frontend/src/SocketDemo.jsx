@@ -16,14 +16,12 @@ const SocketDemo = () => {
 
     useEffect(() => {
 
-        // Listen for connection
         const handleConnect = () => {
             console.log("Connected successfully");
             console.log("Socket ID:", socket.id);
             setStatus("Connected");
         };
 
-        // Listen for connection errors
         const handleConnectError = (error) => {
             console.log("Connection error:", error.message);
             setStatus("Connection failed: " + error.message);
@@ -47,7 +45,7 @@ const SocketDemo = () => {
             setStatus("Disconnected");
         };
 
-        // Register listeners before connecting
+        // Register socket listeners
         socket.on("connect", handleConnect);
         socket.on("connect_error", handleConnectError);
         socket.on("receive_msg", handleReceiveMessage);
@@ -103,7 +101,7 @@ const SocketDemo = () => {
 
                 if (response?.success) {
 
-                    // Display sent message in sender's screen
+                    // Display sent message
                     setReceivedMessages((prevMessages) => [
                         ...prevMessages,
                         {
@@ -132,6 +130,7 @@ const SocketDemo = () => {
                 Socket Private Chat
             </h2>
 
+            {/* Connection Status */}
             <p className="text-sm">
                 Connection Status:{" "}
                 <span className={socket.connected ? "text-green-600" : "text-red-600"}>
@@ -139,12 +138,17 @@ const SocketDemo = () => {
                 </span>
             </p>
 
+            {/* Current User ID */}
             <div>
-                <label className="block font-semibold mb-1">
+                <label
+                    htmlFor="currentUserId"
+                    className="block font-semibold mb-1"
+                >
                     Your User ID
                 </label>
 
                 <input
+                    id="currentUserId"
                     type="text"
                     value={currentUserId || "User not logged in"}
                     readOnly
@@ -152,12 +156,17 @@ const SocketDemo = () => {
                 />
             </div>
 
+            {/* Receiver ID */}
             <div>
-                <label className="block font-semibold mb-1">
+                <label
+                    htmlFor="receiverId"
+                    className="block font-semibold mb-1"
+                >
                     Receiver's MongoDB User ID
                 </label>
 
                 <input
+                    id="receiverId"
                     type="text"
                     placeholder="Enter receiver's User ID"
                     value={receiverId}
@@ -166,12 +175,17 @@ const SocketDemo = () => {
                 />
             </div>
 
+            {/* Message Input */}
             <div>
-                <label className="block font-semibold mb-1">
+                <label
+                    htmlFor="chatMessage"
+                    className="block font-semibold mb-1"
+                >
                     Message
                 </label>
 
                 <input
+                    id="chatMessage"
                     type="text"
                     placeholder="Enter your message"
                     value={message}
@@ -185,7 +199,9 @@ const SocketDemo = () => {
                 />
             </div>
 
+            {/* Send Button */}
             <button
+                type="button"
                 onClick={sendMessage}
                 disabled={sending || !socket.connected}
                 className="w-full bg-blue-600 text-white p-2 rounded hover:bg-blue-700 disabled:bg-gray-400"
@@ -195,6 +211,7 @@ const SocketDemo = () => {
 
             <hr />
 
+            {/* Received Messages */}
             <h3 className="text-lg font-bold">
                 Chat Messages
             </h3>
