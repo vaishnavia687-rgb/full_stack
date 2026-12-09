@@ -1,16 +1,17 @@
+
 const Task = require('../models/Task');
 
-// 1. CREATE TASK (POST)
+// CREATE TASK
 const createTask = async (req, res, next) => {
     try {
-        const { title, description,status, priority } = req.body;
+        const { title, description, status, priority } = req.body;
 
         const task = await Task.create({
             title,
             description,
             status,
             priority,
-             user:req.user,id
+            user: req.user.id
         });
 
         res.status(201).json({
@@ -19,28 +20,33 @@ const createTask = async (req, res, next) => {
         });
 
     } catch (error) {
-        next(error); // Pass the error to the error handling middleware 
+        next(error);
     }
 };
 
-
-// 2. GET ALL TASKS (GET)
-const getTasks = async (req, res,next) => {
+// GET ALL TASKS OF LOGGED-IN USER
+const getTasks = async (req, res, next) => {
     try {
-        const tasks = await Task.find({});
+        const tasks = await Task.find({
+            user: req.user.id
+        });
 
-        res.status(200).json({ data: tasks });
+        res.status(200).json({
+            data: tasks
+        });
 
     } catch (error) {
-        next(error)
+        next(error);
     }
 };
 
-
-// 3. GET TASK BY ID (GET)
-const getTaskById = async (req, res,next) => {
+// GET TASK BY ID
+const getTaskById = async (req, res, next) => {
     try {
-        const task = await Task.findById(req.params.id,{user:req.user.id});
+        const task = await Task.findOne({
+            _id: req.params.id,
+            user: req.user.id
+        });
 
         if (!task) {
             return res.status(404).json({
@@ -48,19 +54,23 @@ const getTaskById = async (req, res,next) => {
             });
         }
 
-        res.status(200).json({ data: task });
+        res.status(200).json({
+            data: task
+        });
 
     } catch (error) {
-        next(error)
+        next(error);
     }
 };
 
-
-// 4. UPDATE TASK (PUT)
-const updateTask = async (req, res,next) => {
+// UPDATE TASK
+const updateTask = async (req, res, next) => {
     try {
-        const task = await Task.findByIdAndUpdate(
-            req.params.id,
+        const task = await Task.findOneAndUpdate(
+            {
+                _id: req.params.id,
+                user: req.user.id
+            },
             req.body,
             {
                 new: true,
@@ -80,15 +90,17 @@ const updateTask = async (req, res,next) => {
         });
 
     } catch (error) {
-        next(error)
+        next(error);
     }
 };
 
-
-// 5. DELETE TASK BY ID (DELETE)
-const deleteTask = async (req, res,next) => {
+// DELETE TASK
+const deleteTask = async (req, res, next) => {
     try {
-        const task = await Task.findByIdAndDelete(req.params.id);
+        const task = await Task.findOneAndDelete({
+            _id: req.params.id,
+            user: req.user.id
+        });
 
         if (!task) {
             return res.status(404).json({
@@ -102,12 +114,10 @@ const deleteTask = async (req, res,next) => {
         });
 
     } catch (error) {
-        next(error)
+        next(error);
     }
 };
 
-
-// EXPORT ALL FUNCTIONS
 module.exports = {
     createTask,
     getTasks,

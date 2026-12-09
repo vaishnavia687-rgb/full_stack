@@ -62,7 +62,7 @@ const register = async (req, res) => {
             name: normalizedName,
             email: normalizedEmail,
             password: hashedPassword,
-            role: "Member"
+            role: "user"
         });
 
         return res.status(201).json({

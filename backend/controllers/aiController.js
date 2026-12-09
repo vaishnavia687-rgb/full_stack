@@ -1,5 +1,5 @@
 
-const openrouter = require('../config/openRouter');
+const openRouter = require("../config/openrouter");
 
 const askAi = async (req, res) => {
     try {
